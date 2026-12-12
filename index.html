@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d35d4">
+  <meta name="description" content="LUCX GAME'S: jugá juegos online gratis desde tu navegador.">
+  <title>LUCX GAME'S — Juegos online</title>
+  <link rel="icon" href="ICONS/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="LUCX GAME'S inicio">
+      <span class="brand-mark">L</span>
+      <span>LUCX <b>GAME'S</b></span>
+    </a>
+    <nav class="top-links" aria-label="Navegación">
+      <a href="#juegos">Juegos</a>
+      <a href="#favoritos">Favoritos <span class="tiny-star">★</span></a>
+    </nav>
+    <div class="top-note"><span class="online-dot"></span> ¡La diversión empieza acá!</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="sparkle">✦</span> TU PORTAL DE JUEGOS</div>
+        <h1>Un mundo de<br><span>juegos increíbles.</span></h1>
+        <p>Elegí tu próximo juego y empezá a jugar. ¡No necesitás instalar nada!</p>
+        <a class="hero-button" href="#juegos">Explorar juegos <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-star star-one">✦</div>
+        <div class="art-star star-two">✧</div>
+        <div class="art-gamepad">🎮</div>
+        <div class="art-pill pill-one">PLAY!</div>
+        <div class="art-pill pill-two">LEVEL UP</div>
+      </div>
+    </section>
+
+    <section class="toolbar" id="juegos">
+      <div>
+        <p class="section-kicker">TU PRÓXIMA AVENTURA</p>
+        <h2>Todos los juegos <span id="game-count" class="count-bubble">0</span></h2>
+      </div>
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="search-input" type="search" placeholder="Buscar juegos..." autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </label>
+    </section>
+
+    <div class="category-row" id="category-row" aria-label="Filtrar por categoría">
+      <button class="category-chip active" data-category="Todos">✦ Todos</button>
+      <button class="category-chip" data-category="Acción">⚡ Acción</button>
+      <button class="category-chip" data-category="Aventura">🧭 Aventura</button>
+      <button class="category-chip" data-category="Casual">☀️ Casual</button>
+      <button class="category-chip" data-category="Terror">👻 Terror</button>
+      <button class="category-chip" data-category="Carreras">🏁 Carreras</button>
+      <button class="category-chip" data-category="Otros">🎲 Otros</button>
+    </div>
+
+    <section class="game-grid" id="game-grid" aria-live="polite"></section>
+
+    <section class="empty-library" id="empty-library" hidden>
+      <div class="empty-icon">🕹️</div>
+      <h3>Todavía no hay juegos por acá</h3>
+      <p>Agregá tus juegos HTML a la carpeta <b>GAMES</b> y registralos en <code>script.js</code>.</p>
+      <a href="README.md" class="small-link">Ver cómo agregar juegos →</a>
+    </section>
+
+    <section class="favorites-section" id="favoritos">
+      <div class="favorites-heading">
+        <div>
+          <p class="section-kicker">TU COLECCIÓN</p>
+          <h2>Mis favoritos <span class="tiny-star">★</span></h2>
+        </div>
+        <p>Los juegos que guardaste para después.</p>
+      </div>
+      <div class="favorites-strip" id="favorites-strip">
+        <span class="favorites-empty">Todavía no guardaste favoritos. Tocá ☆ en cualquier juego.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#"><span class="brand-mark">L</span> LUCX GAME'S</a>
+    <span>Hecho para jugar. © <span id="year"></span> LUCX GAME'S</span>
+    <a href="#juegos">Volver arriba ↑</a>
+  </footer>
+
+  <div class="player-overlay" id="player-overlay" hidden>
+    <section class="player-window" role="dialog" aria-modal="true" aria-labelledby="player-title">
+      <div class="player-top">
+        <div class="player-title-wrap">
+          <span class="player-live-dot"></span>
+          <h2 id="player-title">Jugando</h2>
+        </div>
+        <div class="player-actions">
+          <a id="open-game" class="player-open" href="#" target="_blank" rel="noopener">Abrir aparte ↗</a>
+          <button id="fullscreen-button" class="icon-button" aria-label="Pantalla completa">⛶</button>
+          <button id="close-player" class="icon-button close-button" aria-label="Cerrar juego">✕</button>
+        </div>
+      </div>
+      <div class="game-frame-wrap" id="game-frame-wrap">
+        <iframe id="game-frame" title="Juego seleccionado" allow="fullscreen; gamepad; autoplay" allowfullscreen sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups"></iframe>
+      </div>
+      <div class="player-bottom"><span>🎮</span> ¡Que te diviertas! <span class="player-hint">Consejo: usá pantalla completa para jugar mejor.</span></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
