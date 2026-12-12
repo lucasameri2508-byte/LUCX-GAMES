@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6adf55"/><stop offset="1" stop-color="#ffcc8a"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" rx="28" fill="url(#bg)"/><circle cx="520" cy="65" r="180" fill="url(#glow)"/><circle cx="75" cy="330" r="150" fill="#fff" opacity=".08"/><path d="M0 270 Q160 210 320 285 T640 245 V360 H0Z" fill="#111" opacity=".13"/><g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"><circle cx="520" cy="275" r="92"/><circle cx="520" cy="275" r="120"/><path d="M35 40l35 35m0-35L35 75M555 35l24 24m0-24l-24 24"/></g>
+<text x="320" y="178" text-anchor="middle" font-size="112" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">📏</text>
+<rect x="28" y="272" width="584" height="60" rx="16" fill="#161326" opacity=".72"/><text x="52" y="311" fill="#fff" font-size="27" font-weight="800" font-family="Arial, sans-serif">Baldi&#x27;s Basics</text><text x="588" y="311" text-anchor="end" fill="#fff" opacity=".75" font-size="12" font-weight="700" letter-spacing="2" font-family="Arial, sans-serif">LUCX GAMES</text>
+</svg>
