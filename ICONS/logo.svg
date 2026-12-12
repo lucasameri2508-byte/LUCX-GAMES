@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">LUCX GAME'S</title>
+  <desc id="desc">Logo de LUCX GAME'S con una L estilizada</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a16cff"/>
+      <stop offset="1" stop-color="#642bc9"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#f5dd79"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="388" cy="112" r="76" fill="#fff" opacity=".1"/>
+  <path d="M154 116h76v207h128v73H154z" fill="url(#shine)" transform="rotate(-5 256 256)"/>
+  <path d="M122 398h270" stroke="#fff" stroke-opacity=".22" stroke-width="18" stroke-linecap="round"/>
+</svg>
