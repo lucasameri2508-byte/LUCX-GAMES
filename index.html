@@ -28,7 +28,7 @@
 
   <section class="toolbar" id="juegos">
     <div><p class="kicker">TU PRÓXIMA AVENTURA</p><h2>Todos los juegos <span id="game-count" class="count">0</span></h2></div>
-    <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar juegos..."></label>
+    <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar juegos..." aria-label="Buscar juegos"></label>
   </section>
   <div class="categories" id="categories">
     <button class="chip active" data-category="Todos">✦ Todos</button>
@@ -55,13 +55,17 @@
     <header class="player-head">
       <div class="playing"><i></i><h2 id="player-name">Jugando</h2></div>
       <div class="player-controls">
-        <a id="open-external" href="#" target="_blank" rel="noopener noreferrer">Abrir en otra pestaña ↗</a>
+        <a id="open-external" href="#" target="_blank" rel="noopener noreferrer">Abrir juego original ↗</a>
         <button id="fullscreen" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
         <button id="close" class="close" title="Cerrar" aria-label="Cerrar">✕</button>
       </div>
     </header>
-    <div id="frame-wrap"><div id="frame-message" hidden>Este juego se abre desde su página oficial. Tocá <b>“Abrir en Game Jolt”</b> para jugarlo.</div><iframe id="game-frame" title="Videojuego" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen></iframe></div>
-    <div class="player-foot">🎮 ¡Que te diviertas! <span>Si el juego no carga, probá «Abrir en otra pestaña».</span></div>
+    <div id="frame-wrap">
+      <div id="frame-message" hidden></div>
+      <button id="scratch-start" class="scratch-start" hidden type="button">▶ Iniciar juego</button>
+      <iframe id="game-frame" title="Videojuego" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen></iframe>
+    </div>
+    <div class="player-foot"><span id="player-status">🎮 ¡Que te diviertas!</span><span>Si el juego no carga, probá «Abrir juego original».</span></div>
   </section>
 </div>
 <script src="script.js"></script>
