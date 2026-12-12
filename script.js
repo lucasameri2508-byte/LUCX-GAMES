@@ -15,15 +15,15 @@ const GAMES = [
     background: "linear-gradient(135deg,#ffb64d,#ff6c9a)"
   },
   {
-    id: "atrapa-estrellas",
-    title: "Atrapa las estrellas",
-    category: "Casual",
+    id: "Baldi's Basics in Education and Learning",
+    title: "Baldi's Basics in Education and Learning",
+    category: "Terror",
     type: "local",
-    url: "GAMES/atrapa-estrellas/index.html",
-    emoji: "⭐",
-    description: "Un mini juego incluido para probar el portal.",
+    url: "https://gamejolt.net/?token=8V8hXzd5LdXxeSKmGRga4vjwnFeA3f",
+    emoji: "📏",
+    description: "Un juego de una escuela donde te persigue baldi.",
     badge: "JUEGO LOCAL",
-    background: "linear-gradient(135deg,#7d55df,#b48aff)"
+    background: "linear-gradient(135deg,#6adf55,#ffcc8a)"
   }
 ];
 
