@@ -18,3 +18,15 @@ footer{min-height:85px;padding:20px max(5vw,calc((100vw - 1240px)/2));display:fl
 
 /* Portadas originales SVG para cada juego */
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.cover .badge{z-index:3}.cover .fav-btn{z-index:4}.game-description{margin:7px 0 0;color:#8c8498;font-size:11px;line-height:1.35;min-height:30px}.mini-art{object-fit:cover;flex:0 0 48px;height:48px;border-radius:10px}.link-only{display:grid;place-items:center}#frame-message{max-width:520px;padding:30px;color:#fff;text-align:center;font-weight:700}#frame-message[hidden]{display:none}
+
+/* Reproductor ampliado y controles propios de LUCX-GAMES */
+#frame-wrap{background:#000;position:relative;height:min(74vh,760px);min-height:340px}
+#game-frame{background:#000}
+.frame-message,#frame-message{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 40px));padding:20px 24px;border:1px solid #ffffff22;border-radius:14px;background:#111c;color:#fff;text-align:center;line-height:1.5;font-size:13px;box-shadow:0 10px 40px #0008}
+#frame-message[hidden]{display:none}
+.scratch-start{position:absolute;z-index:5;left:50%;bottom:30px;transform:translateX(-50%);border:0;border-radius:10px;padding:12px 20px;background:#7139d8;color:#fff;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px #0008}
+.scratch-start:hover{background:#8a59e8;transform:translateX(-50%) translateY(-2px)}
+.scratch-mode #game-frame{min-height:100%;}
+.cover img{transition:transform .25s ease,filter .25s ease}
+.game-card:hover .cover img{transform:scale(1.04);filter:saturate(1.08)}
+@media(max-width:650px){#frame-wrap{height:calc(100vh - 145px);min-height:330px}.player-head{padding:10px}.player-controls a{font-size:10px;padding:6px}.player-foot{padding:8px 10px}}
