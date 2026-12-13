@@ -31,3 +31,48 @@ body[data-season="mundial"] .seasonal-banner{background:#ffffffa8;border-color:#
 body[data-season="mundial"] .seasonal-banner small{color:#245b7b}
 body[data-season="ano-nuevo"] .hero{background:linear-gradient(112deg,#20245d,#6942bd 54%,#d34e9b)}
 @media(max-width:650px){.seasonal-banner{gap:9px;padding:8px 10px}.seasonal-emoji{font-size:22px}.seasonal-banner strong{font-size:10px}.seasonal-banner small{font-size:9px}}
+
+/* LUCX GAME'S — capas visuales de temporadas y fechas especiales */
+.hero{isolation:isolate}
+.hero-copy{z-index:4}
+.hero-art{z-index:3}
+.seasonal-scene{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.season-float{position:absolute;display:grid;place-items:center;width:66px;height:66px;border:1px solid #ffffff45;border-radius:22px;background:#ffffff20;backdrop-filter:blur(5px);font-size:35px;box-shadow:0 12px 28px #13062625;animation:season-drift 5s ease-in-out infinite}
+.season-float-1{right:37%;top:13%;transform:rotate(-13deg)}
+.season-float-2{right:8%;top:18%;animation-delay:-1.2s;transform:rotate(12deg)}
+.season-float-3{right:34%;bottom:12%;animation-delay:-2.4s;transform:rotate(9deg)}
+.season-float-4{right:7%;bottom:12%;animation-delay:-3.1s;transform:rotate(-10deg)}
+.season-glow{position:absolute;width:390px;height:390px;right:4%;top:50%;transform:translateY(-50%);border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 25px #ffffff0b,0 0 0 55px #ffffff08,0 0 90px #ffffff20}
+.seasonal-banner{position:relative;z-index:5;gap:14px;width:fit-content;max-width:min(100%,650px);padding:12px 16px;border:1px solid #ffffff75;border-radius:16px;background:#ffffff27;backdrop-filter:blur(12px);box-shadow:0 9px 28px #13062626;color:#fff}
+.seasonal-emoji{font-size:32px;filter:drop-shadow(0 3px 5px #0002)}
+.seasonal-banner strong{font-size:13px;letter-spacing:.1px}
+.seasonal-banner small{font-size:11px}
+.seasonal-live{align-self:center;margin-left:8px;padding:5px 8px;border:1px solid currentColor;border-radius:99px;font-size:8px;font-weight:1000;letter-spacing:1px;white-space:nowrap;opacity:.85}
+body[data-season="navidad"] .hero{background:radial-gradient(circle at 80% 20%,#ffffff32,transparent 22%),linear-gradient(115deg,#064b39 0%,#087c56 47%,#c52e49 100%)}
+body[data-season="navidad"] .season-float{border-color:#ffffff70;background:linear-gradient(145deg,#ffffff35,#ffffff12);box-shadow:0 12px 30px #052d2070}
+body[data-season="navidad"] .season-float-1,body[data-season="navidad"] .season-float-3{animation-name:season-snow}
+body[data-season="halloween"] .hero{background:radial-gradient(circle at 80% 35%,#ff9a352e,transparent 24%),linear-gradient(115deg,#1b1034 0%,#552078 48%,#ed7023 100%)}
+body[data-season="halloween"] .season-float{border-color:#ffb66b88;background:#2a123a66;box-shadow:0 12px 30px #16051e77}
+body[data-season="mundial"] .hero{background:radial-gradient(circle at 82% 25%,#ffffffb0,transparent 25%),linear-gradient(115deg,#0877b5 0%,#dff5ff 48%,#64bce4 100%);color:#123b5a}
+body[data-season="mundial"] .seasonal-banner{background:#ffffffb8;border-color:#fff;color:#164b70}
+body[data-season="mundial"] .seasonal-banner small,body[data-season="mundial"] .hero-copy p,body[data-season="mundial"] .eyebrow{color:#164b70}
+body[data-season="mundial"] .season-float{border-color:#ffffffb0;background:#ffffff68;box-shadow:0 12px 30px #17638a25}
+body[data-season="patria"] .hero,body[data-season="respect"] .hero{background:radial-gradient(circle at 80% 24%,#ffffffa8,transparent 24%),linear-gradient(115deg,#176a9e 0%,#75c8e8 53%,#f7fcff 100%);color:#123b5a}
+body[data-season="patria"] .seasonal-banner,body[data-season="respect"] .seasonal-banner{background:#ffffff8c;border-color:#ffffff;color:#174c70}
+body[data-season="patria"] .seasonal-banner small,body[data-season="respect"] .seasonal-banner small,body[data-season="patria"] .hero-copy p,body[data-season="respect"] .hero-copy p,body[data-season="patria"] .eyebrow,body[data-season="respect"] .eyebrow{color:#174c70}
+body[data-season="patria"] .season-float,body[data-season="respect"] .season-float{border-color:#ffffffb8;background:#ffffff5c;box-shadow:0 12px 30px #17638a22}
+body[data-season="ano-nuevo"] .hero{background:radial-gradient(circle at 78% 25%,#ffdb7c35,transparent 24%),linear-gradient(115deg,#171b50 0%,#5e36a8 50%,#d64b91 100%)}
+body[data-season="ano-nuevo"] .season-float{border-color:#ffe39a88;background:#ffffff20;box-shadow:0 0 28px #ffd76b2e}
+body[data-season="navidad"] .hero:after,body[data-season="halloween"] .hero:after,body[data-season="mundial"] .hero:after,body[data-season="patria"] .hero:after,body[data-season="respect"] .hero:after{border-color:#ffffff55;box-shadow:0 0 0 38px #ffffff12,0 0 0 78px #ffffff0a}
+body[data-season="navidad"] .hero-button{color:#07553e}
+body[data-season="halloween"] .hero-button{color:#7a3510}
+body[data-season="mundial"] .hero-button,body[data-season="patria"] .hero-button,body[data-season="respect"] .hero-button{color:#15577e}
+body[data-season="navidad"] .chip.active{background:#08764f;border-color:#08764f;box-shadow:0 5px 14px #08764f40}
+body[data-season="halloween"] .chip.active{background:#e76c20;border-color:#e76c20;box-shadow:0 5px 14px #e76c2040}
+body[data-season="mundial"] .chip.active,body[data-season="patria"] .chip.active,body[data-season="respect"] .chip.active{background:#2188bd;border-color:#2188bd;box-shadow:0 5px 14px #2188bd40}
+body[data-season="ano-nuevo"] .chip.active{background:#7043bd;border-color:#7043bd}
+@keyframes season-drift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -13px;rotate:4deg}}
+@keyframes season-snow{0%,100%{translate:0 -4px}50%{translate:0 13px}}
+@media(max-width:800px){.season-float{width:51px;height:51px;border-radius:17px;font-size:27px}.season-float-1{right:36%;top:8%}.season-float-2{right:5%;top:13%}.season-float-3{right:35%;bottom:8%}.season-float-4{right:5%;bottom:8%}.season-glow{right:-20%;width:300px;height:300px}.seasonal-live{display:none}}
+@media(max-width:650px){.seasonal-banner{max-width:100%;gap:9px;padding:9px 11px}.seasonal-emoji{font-size:25px}.seasonal-banner strong{font-size:10px}.seasonal-banner small{font-size:9px}.season-float{width:40px;height:40px;border-radius:13px;font-size:21px}.season-float-1{right:34%;top:4%}.season-float-2{right:4%;top:9%}.season-float-3{right:34%;bottom:5%}.season-float-4{right:4%;bottom:6%}}
+@media(prefers-reduced-motion:reduce){.season-float{animation:none}}
