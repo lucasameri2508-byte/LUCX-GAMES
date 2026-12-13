@@ -11,3 +11,9 @@ body[data-theme="dark"]{--ink:#f3effc;--muted:#aaa1bd;--page:#15121d;--surface:#
 nav{flex:0 0 auto;white-space:nowrap}
 .top-actions{min-width:0;flex:1 1 auto;white-space:nowrap}
 @media(max-width:650px){.topbar{height:64px;min-height:64px}.brand{height:38px}.brand-logo{width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;min-width:32px!important;min-height:32px!important;flex-basis:32px!important}.brand span{overflow:hidden;text-overflow:ellipsis}.top-actions{flex:0 1 auto}}
+
+/* Catálogo multiportal y fullscreen directo del iframe. */
+.provider-filters{padding-top:0;border-bottom:1px solid var(--line);margin-bottom:24px}
+.provider-badge{position:absolute;left:11px;bottom:10px;z-index:3;max-width:calc(100% - 22px);padding:4px 7px;border-radius:6px;background:#16111ccc;color:#fff;font-size:9px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player:fullscreen{width:100vw;height:100vh;border-radius:0}
+#game-frame:fullscreen{width:100vw;height:100vh}
