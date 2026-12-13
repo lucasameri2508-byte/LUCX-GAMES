@@ -9,3 +9,25 @@ body[data-theme="dark"]{--ink:#f3effc;--muted:#aaa1bd;--page:#15121d;--surface:#
 .provider-filters{padding-top:0;border-bottom:1px solid var(--line);margin-bottom:24px}.provider-badge{position:absolute;left:11px;bottom:10px;z-index:3;max-width:calc(100% - 22px);padding:4px 7px;border-radius:6px;background:#16111ccc;color:#fff;font-size:9px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player:fullscreen{width:100vw;height:100vh;border-radius:0}#game-frame:fullscreen{width:100vw;height:100vh}
 /* Mensajes de bloqueo de iframe por proveedor. */
 .poki-error-title{display:inline-block;color:#fff;font-size:32px;font-weight:1000;letter-spacing:-1px;text-shadow:0 3px 0 #4d2a9f}.poki-error-copy{color:#eadfff;font-weight:800}.error-help{display:inline-block;margin-top:9px;color:#d9cbf7;font-size:12px;font-weight:800}
+
+
+/* Temas automáticos según el calendario argentino y las temporadas del año. */
+.seasonal-banner{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid #ffffff55;border-radius:14px;background:#ffffff20;backdrop-filter:blur(6px);box-shadow:0 6px 20px #16052b22;color:#fff}
+.seasonal-banner[hidden]{display:none}
+.seasonal-emoji{font-size:27px;line-height:1}
+.seasonal-banner strong,.seasonal-banner small{display:block}
+.seasonal-banner strong{font-size:12px;font-weight:1000}
+.seasonal-banner small{margin-top:2px;color:#ffffffdf;font-size:10px;font-weight:800}
+body[data-season="navidad"] .hero{background:linear-gradient(112deg,#075b43,#16865c 54%,#c72f45)}
+body[data-season="halloween"] .hero{background:linear-gradient(112deg,#30134f,#7130a8 54%,#ed762b)}
+body[data-season="patria"] .hero,body[data-season="respect"] .hero{background:linear-gradient(112deg,#277cae,#63b8dc 54%,#f4fbff);color:#143d5b}
+body[data-season="patria"] .hero-copy p,body[data-season="respect"] .hero-copy p{color:#174c70}
+body[data-season="patria"] .eyebrow,body[data-season="respect"] .eyebrow{color:#174c70}
+body[data-season="patria"] .seasonal-banner,body[data-season="respect"] .seasonal-banner{border-color:#ffffffa8;background:#ffffff72;color:#174c70}
+body[data-season="patria"] .seasonal-banner small,body[data-season="respect"] .seasonal-banner small{color:#245b7b}
+body[data-season="mundial"] .hero{background:linear-gradient(112deg,#0879b8,#f5f9ff 54%,#6fc5e8);color:#123b5a}
+body[data-season="mundial"] .hero-copy p,body[data-season="mundial"] .eyebrow{color:#174c70}
+body[data-season="mundial"] .seasonal-banner{background:#ffffffa8;border-color:#ffffff;color:#174c70}
+body[data-season="mundial"] .seasonal-banner small{color:#245b7b}
+body[data-season="ano-nuevo"] .hero{background:linear-gradient(112deg,#20245d,#6942bd 54%,#d34e9b)}
+@media(max-width:650px){.seasonal-banner{gap:9px;padding:8px 10px}.seasonal-emoji{font-size:22px}.seasonal-banner strong{font-size:10px}.seasonal-banner small{font-size:9px}}
