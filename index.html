@@ -38,6 +38,13 @@
     <button class="chip" data-category="Terror">👻 Terror</button>
     <button class="chip" data-category="Otros">🎲 Otros</button>
   </div>
+  <div class="categories provider-filters" id="providers" aria-label="Filtrar por portal">
+    <button class="chip active" data-provider="Todos">Todos los portales</button>
+    <button class="chip" data-provider="minijuegos">🎮 Minijuegos</button>
+    <button class="chip" data-provider="poki">🟣 Poki</button>
+    <button class="chip" data-provider="crazygames">🟠 CrazyGames</button>
+    <button class="chip" data-provider="scratch">🟢 Scratch</button>
+  </div>
 
   <section id="game-grid" class="game-grid" aria-live="polite"></section>
   <section id="empty" class="empty" hidden><div>🕹️</div><h3>No encontramos juegos</h3><p>Probá con otra búsqueda o categoría.</p></section>
@@ -66,7 +73,7 @@
       <div class="playing"><i></i><h2 id="player-name">Jugando</h2></div>
       <div class="player-controls">
         <a id="open-external" href="#" target="_blank" rel="noopener noreferrer">Abrir juego original ↗</a>
-        <button id="fullscreen" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+        <button id="fullscreen" title="Pantalla completa del juego" aria-label="Pantalla completa del juego">⛶</button>
         <button id="close" class="close" title="Cerrar" aria-label="Cerrar">✕</button>
       </div>
     </header>
