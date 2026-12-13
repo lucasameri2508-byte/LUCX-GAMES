@@ -5,7 +5,7 @@ const PROVIDERS = {
   poki: {label:"Poki", icon:"🟣"},
   crazygames: {label:"CrazyGames", icon:"🟠"},
   scratch: {label:"Scratch", icon:"🟢"},
-  gamearter: {label:"GameArter", icon:"🎯"}
+  official: {label:"Página oficial", icon:"🔗"},
 };
 
 const LOCAL_GAMES = [
@@ -42,46 +42,29 @@ const LOCAL_GAMES = [
   {id:"geometry-dash-online",title:"Geometry Dash Online",category:"Acción",provider:"crazygames",type:"external",url:"https://www.crazygames.com/es/game/geometry-dash-online",embedUrl:"https://games.crazygames.com/es_ES/geometry-dash-online/index.html?metadata=none",description:"Saltá al ritmo de la música y evitá los obstáculos.",background:"linear-gradient(135deg,#19c5da,#633bdb)",cover:"https://imgs.crazygames.com/games/geometry-dash-online/cover_16x9-1732744370399.png?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {id:"fragen",title:"Fragen",category:"Acción",provider:"crazygames",type:"external",url:"https://www.crazygames.com/es/game/fragen",embedUrl:"https://games.crazygames.com/es_ES/fragen/index.html?metadata=none",description:"Disparos en primera persona para jugar solo o con amigos.",background:"linear-gradient(135deg,#3e5775,#e55c5b)",cover:"https://imgs.crazygames.com/fragen_16x9/20251022094210/fragen_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
 
+  {id:"12-minibattles",title:"12 MiniJuegos",category:"Casual",provider:"minijuegos",type:"external",url:"https://www.minijuegos.com/embed/12-minibattles",fallback:"https://www.minijuegos.com/juego/12-minibattles",description:"Duelo local con muchos minijuegos rápidos.",background:"linear-gradient(135deg,#f5ae47,#ef5e72)"},
+  {id:"2-3-4-player-games",title:"2, 3, 4 Player Games",category:"Casual",provider:"minijuegos",type:"external",url:"https://www.minijuegos.com/embed/2-3-4-player-games",fallback:"https://www.minijuegos.com/juego/2-3-4-player-games",description:"Competí con amigos en una colección de minijuegos.",background:"linear-gradient(135deg,#48c2a8,#566ce0)"},
+  {id:"do-you-know-flash-games",title:"¿Cuánto sabes de Minijuegos?",category:"Otros",provider:"minijuegos",type:"external",url:"https://www.minijuegos.com/embed/do-you-know-flash-games",fallback:"https://www.minijuegos.com/juego/do-you-know-flash-games",description:"Poné a prueba cuánto conocés de juegos clásicos.",background:"linear-gradient(135deg,#f3c24d,#7960d6)"},
+  {id:"game-inc",title:"Game Inc.",category:"Casual",provider:"minijuegos",type:"external",url:"https://www.minijuegos.com/embed/game-inc",fallback:"https://www.minijuegos.com/juego/game-inc",description:"Construí y administrá tu propio imperio de juegos.",background:"linear-gradient(135deg,#f47a58,#4e66bf)"},
+  {id:"4-in-a-row",title:"4 in a Row",category:"Otros",provider:"minijuegos",type:"external",url:"https://www.minijuegos.com/embed/4-in-a-row",fallback:"https://www.minijuegos.com/juego/4-in-a-row",description:"Conectá cuatro fichas antes que tu rival.",background:"linear-gradient(135deg,#3d9fe0,#7151cd)"},
+  {id:"james-gun",title:"James Gun",category:"Acción",provider:"poki",type:"external",url:"https://poki.com/es/g/james-gun",description:"Aferrate a la vida, dispará y aterrizá con precisión.",background:"linear-gradient(135deg,#f36d5b,#4d54b7)"},
+  {id:"four-in-a-row",title:"Four in a Row",category:"Otros",provider:"poki",type:"external",url:"https://poki.com/es/g/four-in-a-row",description:"Conectá cuatro fichas y anticipá los movimientos del rival.",background:"linear-gradient(135deg,#4bb3de,#7b5bd6)"},
+  {id:"vectaria-io",title:"Vectaria.io",category:"Aventura",provider:"poki",type:"external",url:"https://poki.com/es/g/vectaria-io",description:"Explorá un mundo tipo Minecraft completamente multijugador.",background:"linear-gradient(135deg,#49b79c,#4a6bd4)"},
+  {id:"pop-it-master",title:"Pop It Master",category:"Casual",provider:"poki",type:"external",url:"https://poki.com/es/g/pop-it-master",description:"Relajate explotando burbujas y juguetes antiestrés.",background:"linear-gradient(135deg,#f69cbd,#6b6ce2)"},
+  {id:"paper-io-2",title:"Paper.io 2",category:"Acción",provider:"crazygames",type:"external",url:"https://www.crazygames.com/es/game/paper-io-2",embedUrl:"https://games.crazygames.com/es_ES/paper-io-2/index.html?v=2.17",description:"Capturá territorio y pintá el mapa con tu color.",background:"linear-gradient(135deg,#33bdd2,#6057d3)"},
+  {id:"high-school-popular-games",title:"High School Popular Girls",category:"Casual",provider:"crazygames",type:"external",url:"https://www.crazygames.com/es/game/high-school-popular-games",embedUrl:"https://games.crazygames.com/es_ES/high-school-popular-games/index.html?v=2.17",description:"Moda, estilo y desafíos de chicas populares.",background:"linear-gradient(135deg,#f486b5,#7254d8)"},
+  {id:"call-of-duty-black-ops",title:"Call of Duty: Black Ops",category:"Acción",provider:"official",type:"external",url:"https://www.activision.com/games/call-of-duty/call-of-duty-black-ops",description:"Página oficial de Call of Duty: Black Ops. No es un juego web embebible.",badge:"OFICIAL",background:"linear-gradient(135deg,#242c35,#a7463f)"},
+  {id:"call-of-duty-black-ops-ii",title:"Call of Duty: Black Ops II",category:"Acción",provider:"official",type:"external",url:"https://store.steampowered.com/app/202970/Call_of_Duty_Black_Ops_II/",description:"Página oficial de compra de Black Ops II en Steam. No es un juego web embebible.",badge:"OFICIAL",background:"linear-gradient(135deg,#202b36,#c06035)"},
+  {id:"among-us-online-edition",title:"Among Us: Online Edition",category:"Acción",provider:"minijuegos",type:"external",url:"https://www.minijuegos.com/embed/among-us-online-edition",fallback:"https://www.minijuegos.com/juego/among-us-online-edition",multiplayer:true,description:"Juego online de deducción social: encontrá al impostor y completá las tareas.",badge:"ONLINE",background:"linear-gradient(135deg,#263b68,#df5d69)"},
+  {id:"imposter-battle-royale",title:"Imposter Battle Royale",category:"Acción",provider:"crazygames",type:"external",url:"https://www.crazygames.com/es/game/imposter-battle-royale",embedUrl:"https://games.crazygames.com/en_US/imposter-battle-royale/index.html?v=2.17",multiplayer:true,description:"Batalla online de impostores en el navegador.",badge:"MULTIJUGADOR",background:"linear-gradient(135deg,#202a4c,#e55f62)"},
+  {id:"pou-online",title:"Pou Online",category:"Casual",provider:"minijuegos",type:"external",url:"https://www.minijuegos.com/embed/pou-online",fallback:"https://www.minijuegos.com/juego/pou-online",description:"Cuidá, alimentá y personalizá a tu mascota Pou online.",badge:"ONLINE",background:"linear-gradient(135deg,#f3b04e,#6b72da)"},
+  {id:"pou-caring",title:"Pou Caring",category:"Casual",provider:"minijuegos",type:"external",url:"https://www.minijuegos.com/embed/pou-caring",fallback:"https://www.minijuegos.com/juego/pou-caring",description:"Alimentá, limpiá y cuidá a tu mascota virtual.",badge:"ONLINE",background:"linear-gradient(135deg,#62c8ae,#ed7990)"},
   {id:"open-packs-lucx-beta",title:"Open Packs Lucx BETA 2.0.0",category:"Otros",provider:"scratch",type:"scratch",url:"https://scratch.mit.edu/projects/1327021554/",embedUrl:"https://scratch.mit.edu/projects/1327021554/embed/?autostart=true",description:"Abrí sobres y conseguí memes.",badge:"SCRATCH",compact:true,background:"linear-gradient(135deg,#f6cb45,#f06b9a)",cover:C+"open-packs-lucx-beta.png"}
 ];
 
 // Evita duplicados aunque se agreguen juegos desde varias fuentes.
 let UNIQUE_GAMES = [...new Map(LOCAL_GAMES.map(g => [g.id || g.embedUrl || g.url, g])).values()];
-const GAMEARTER_API = "https://www.gamearter.com/api/v1/catalog/games";
-const GAMEARTER_PAGE_SIZE = 200;
-let gamearterTotal = 0, gamearterNextOffset = 0, gamearterLoading = false, gamearterDone = false;
-function normalizeGameArterGame(g){
-  const categoryMap={action:"Acción",adventure:"Aventura",arcade:"Acción",casual:"Casual",horror:"Terror",puzzle:"Otros",racing:"Acción",sports:"Acción",strategy:"Aventura"};
-  const rawCategory=(g.genres||g.categories||[])[0]||"Otros";
-  return {id:"gamearter:"+g.slug,title:g.name||g.slug,category:categoryMap[rawCategory]||"Otros",provider:"gamearter",type:"external",url:"https://www.gamearter.com/game/"+encodeURIComponent(g.slug)+"/",embedUrl:"https://www.gamearter.com/game/"+encodeURIComponent(g.slug)+"/",description:g.description||"Juego HTML5 disponible en GameArter.",background:"linear-gradient(135deg,#28b9a4,#5367df)",cover:g.thumbnail||("https://www.gamearter.com/game/"+encodeURIComponent(g.slug)+"/thumbnails/image460x344.jpg.webp")};
-}
-async function loadGameArterPage(){
-  if(gamearterLoading||gamearterDone)return;
-  gamearterLoading=true;
-  if(catalogStatus)catalogStatus.textContent="Cargando juegos de GameArter…";
-  try{
-    const r=await fetch(`${GAMEARTER_API}?limit=${GAMEARTER_PAGE_SIZE}&offset=${gamearterNextOffset}`);
-    if(!r.ok)throw new Error("GameArter respondió "+r.status);
-    const data=await r.json();
-    gamearterTotal=data.total||0;
-    const incoming=(data.games||[]).map(normalizeGameArterGame);
-    UNIQUE_GAMES=[...new Map([...UNIQUE_GAMES,...incoming].map(g=>[g.id||g.embedUrl||g.url,g])).values()];
-    gamearterNextOffset=data.next_offset??(gamearterNextOffset+incoming.length);
-    gamearterDone=!incoming.length||gamearterNextOffset>=gamearterTotal;
-    render();
-  }catch(error){if(catalogStatus)catalogStatus.textContent="No se pudo cargar GameArter ahora. Probá de nuevo.";console.error(error)}
-  finally{gamearterLoading=false;updateCatalogStatus()}
-}
-function updateCatalogStatus(){
-  if(!catalogStatus||!loadMore)return;
-  const loaded=UNIQUE_GAMES.filter(g=>g.provider==="gamearter").length;
-  catalogStatus.textContent=gamearterTotal?`Mostrando ${loaded} de ${gamearterTotal} juegos de GameArter${gamearterDone?"":" · hay más para cargar"}`:"Catálogo local listo";
-  loadMore.hidden=gamearterDone||!gamearterTotal;
-  loadMore.disabled=gamearterLoading;
-  loadMore.textContent=gamearterLoading?"Cargando…":"Cargar más juegos";
-}
 const $=s=>document.querySelector(s), grid=$("#game-grid"), search=$("#search"), count=$("#game-count"), empty=$("#empty"), favoritesList=$("#favorites-list"), player=$("#player"), frame=$("#game-frame"), playerName=$("#player-name"), openExternal=$("#open-external"), message=$("#frame-message"), scratchStart=$("#scratch-start"), frameWrap=$("#frame-wrap"), playerStatus=$("#player-status"), themeToggle=$("#theme-toggle");
-const loadMore=$("#load-more"), catalogStatus=$("#catalog-status");
 let category="Todos", provider="Todos", favorites=[];
 try{favorites=JSON.parse(localStorage.getItem("lucx-games-favorites")||"[]")}catch{}
 const savedTheme=localStorage.getItem("lucx-games-theme"); if(savedTheme)document.body.dataset.theme=savedTheme;
@@ -90,18 +73,28 @@ updateThemeIcon(); themeToggle.addEventListener("click",()=>{document.body.datas
 function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function providerName(id){return PROVIDERS[id]?.label||id}
 function filteredGames(){const q=search.value.trim().toLocaleLowerCase("es");return UNIQUE_GAMES.filter(g=>(category==="Todos"||g.category===category)&&(provider==="Todos"||g.provider===provider)&&(`${g.title} ${g.category} ${g.type} ${providerName(g.provider)} ${g.description||""}`).toLocaleLowerCase("es").includes(q))}
-function render(){count.textContent=gamearterTotal?UNIQUE_GAMES.length+Math.max(0,gamearterTotal-UNIQUE_GAMES.filter(g=>g.provider==="gamearter").length):UNIQUE_GAMES.length;const list=filteredGames();empty.hidden=list.length!==0;grid.innerHTML=list.map(g=>`<article class="game-card"><div class="cover" data-play="${safeText(g.id)}" style="background:${g.background||"#7650c9"}"><img src="${safeText(g.cover||"")}" alt="Portada de ${safeText(g.title)}" loading="lazy" onerror="this.hidden=true">${g.badge?`<span class="badge">${safeText(g.badge)}</span>`:""}<span class="provider-badge">${safeText(PROVIDERS[g.provider]?.icon||"🎮")} ${safeText(providerName(g.provider))}</span><button class="fav-btn ${favorites.includes(g.id)?"saved":""}" data-favorite="${safeText(g.id)}" aria-label="Guardar favorito">${favorites.includes(g.id)?"★":"☆"}</button></div><div class="game-info"><h3>${safeText(g.title)}</h3><div class="meta"><span>${safeText(g.category)}</span><span>${g.type==="scratch"?"Scratch · HTML5":"Online · HTML5"}</span></div><p class="game-description">${safeText(g.description||"")}</p><button class="play" data-play="${safeText(g.id)}">▶ JUGAR</button></div></article>`).join("");renderFavorites();updateCatalogStatus()}
+function render(){count.textContent=UNIQUE_GAMES.length;const list=filteredGames();empty.hidden=list.length!==0;grid.innerHTML=list.map(g=>`<article class="game-card"><div class="cover" data-play="${safeText(g.id)}" style="background:${g.background||"#7650c9"}"><img src="${safeText(g.cover||"")}" alt="Portada de ${safeText(g.title)}" loading="lazy" onerror="this.hidden=true">${g.badge?`<span class="badge">${safeText(g.badge)}</span>`:""}<span class="provider-badge">${safeText(PROVIDERS[g.provider]?.icon||"🎮")} ${safeText(providerName(g.provider))}</span><button class="fav-btn ${favorites.includes(g.id)?"saved":""}" data-favorite="${safeText(g.id)}" aria-label="Guardar favorito">${favorites.includes(g.id)?"★":"☆"}</button></div><div class="game-info"><h3>${safeText(g.title)}</h3><div class="meta"><span>${safeText(g.category)}</span><span>${g.multiplayer?"Multijugador online":g.type==="scratch"?"Scratch · HTML5":"Online · HTML5"}</span></div><p class="game-description">${safeText(g.description||"")}</p><button class="play" data-play="${safeText(g.id)}">▶ JUGAR</button></div></article>`).join("");renderFavorites()}
 function renderFavorites(){const saved=UNIQUE_GAMES.filter(g=>favorites.includes(g.id));favoritesList.innerHTML=saved.length?saved.map(g=>`<div class="favorite-mini" data-play="${safeText(g.id)}"><img class="mini-art" src="${safeText(g.cover||"")}" alt=""><b>${safeText(g.title)}</b></div>`).join(""):"<span class=\"muted\">Todavía no guardaste favoritos. Tocá ☆ en cualquier juego.</span>"}
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem("lucx-games-favorites",JSON.stringify(favorites))}catch{}render()}
 function fullscreenGame(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});return}const target=frame.requestFullscreen?frame:player;target.requestFullscreen?.().catch(()=>frameWrap.requestFullscreen?.().catch(()=>{}))}
-function showPlayer(g){playerName.textContent=g.title;openExternal.href=g.url;player.hidden=false;document.body.style.overflow="hidden";frameWrap.classList.toggle("compact-player",!!g.compact);frameWrap.classList.remove("scratch-mode");message.hidden=true;scratchStart.hidden=true;frame.src="about:blank";playerStatus.textContent="🎮 ¡Que te diviertas!";if(g.type==="scratch"){frameWrap.classList.add("scratch-mode");frame.src=g.embedUrl;message.innerHTML="Scratch controla el inicio dentro de su reproductor oficial. Si no comienza solo, usá el botón para iniciar o abrilo en Scratch.";message.hidden=false;scratchStart.hidden=false;openExternal.textContent="Abrir en Scratch ↗";playerStatus.textContent="🟢 Juego Scratch oficial"}else{frame.src=g.embedUrl||g.url;openExternal.textContent=g.embedUrl?"Abrir página del juego ↗":"Abrir juego original ↗";playerStatus.textContent=g.provider==="poki"?"🟣 Poki: si bloquea el iframe, usá el enlace original":"🎮 Reproductor externo oficial"}$("#close").focus();if(g.forceFullscreen)fullscreenGame()}
+function showPlayer(g){
+  window.clearTimeout(showPlayer.frameTimer);playerName.textContent=g.title;openExternal.href=g.url;player.hidden=false;document.body.style.overflow="hidden";frameWrap.classList.toggle("compact-player",!!g.compact);frameWrap.classList.remove("scratch-mode");message.hidden=true;scratchStart.hidden=true;frame.src="about:blank";playerStatus.textContent="🎮 ¡Que te diviertas!";
+  const providerBlocksFrame=g.provider==="minijuegos"&&!g.url.includes("ext.minijuegosgratis.com")||g.provider==="poki"||g.provider==="official";
+  if(g.type==="scratch"){
+    frameWrap.classList.add("scratch-mode");frame.src=g.embedUrl;message.innerHTML="Scratch controla el inicio dentro de su reproductor oficial. Si no comienza solo, usá el botón para iniciar o abrilo en Scratch.";message.hidden=false;scratchStart.hidden=false;openExternal.textContent="Abrir en Scratch ↗";playerStatus.textContent="🟢 Juego Scratch oficial";
+  }else if(providerBlocksFrame){
+    message.innerHTML=`Este proveedor no permite abrir <b>${safeText(g.title)}</b> dentro de otra página. Usá el botón para abrirlo en el sitio original.`;message.hidden=false;openExternal.textContent="Abrir juego original ↗";playerStatus.textContent="↗ Juego disponible en su portal original";
+  }else{
+    frame.src=g.embedUrl||g.url;openExternal.textContent=g.embedUrl?"Abrir página del juego ↗":"Abrir juego original ↗";playerStatus.textContent="🎮 Reproductor externo oficial";
+    window.clearTimeout(showPlayer.frameTimer);showPlayer.frameTimer=window.setTimeout(()=>{if(!player.hidden&&!document.fullscreenElement&&frame.src!=="about:blank"){message.innerHTML="El portal rechazó la conexión dentro del iframe. Usá el botón para abrir el juego original.";message.hidden=false;playerStatus.textContent="↗ El portal bloquea el iframe"}},7000);
+  }
+  $("#close").focus();if(g.forceFullscreen)fullscreenGame()
+}
 function play(id){const g=UNIQUE_GAMES.find(x=>x.id===id);if(g)showPlayer(g)}
-function closePlayer(){if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});player.hidden=true;frame.src="about:blank";document.body.style.overflow=""}
+function closePlayer(){window.clearTimeout(showPlayer.frameTimer);if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});player.hidden=true;frame.src="about:blank";document.body.style.overflow=""}
 grid.addEventListener("click",e=>{const f=e.target.closest("[data-favorite]");if(f){e.stopPropagation();toggleFavorite(f.dataset.favorite);return}const p=e.target.closest("[data-play]");if(p)play(p.dataset.play)});favoritesList.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if(p)play(p.dataset.play)});
 scratchStart.addEventListener("click",()=>{const g=UNIQUE_GAMES.find(x=>x.type==="scratch");if(g){frame.src=g.embedUrl+"&t="+Date.now();message.hidden=true;scratchStart.hidden=true;frame.focus()}});search.addEventListener("input",render);
 $("#categories").addEventListener("click",e=>{const c=e.target.closest("[data-category]");if(!c)return;category=c.dataset.category;$("#categories").querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===c));render()});
 $("#providers")?.addEventListener("click",e=>{const c=e.target.closest("[data-provider]");if(!c)return;provider=c.dataset.provider;$("#providers").querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===c));render()});
 $("#close").addEventListener("click",closePlayer);$("#fullscreen").addEventListener("click",fullscreenGame);player.addEventListener("click",e=>{if(e.target===player)closePlayer()});frame.addEventListener("load",()=>message.classList.remove("loading"));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!player.hidden&&!document.fullscreenElement)closePlayer();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus()}});document.addEventListener("fullscreenchange",()=>{$("#fullscreen").textContent=document.fullscreenElement?"×":"⛶"});$("#year").textContent=new Date().getFullYear();
-loadMore?.addEventListener("click",loadGameArterPage);
 render();
-loadGameArterPage();
