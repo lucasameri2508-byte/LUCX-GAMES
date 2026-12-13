@@ -4,10 +4,11 @@ const PROVIDERS = {
   minijuegos: {label:"Minijuegos", icon:"🎮"},
   poki: {label:"Poki", icon:"🟣"},
   crazygames: {label:"CrazyGames", icon:"🟠"},
-  scratch: {label:"Scratch", icon:"🟢"}
+  scratch: {label:"Scratch", icon:"🟢"},
+  gamearter: {label:"GameArter", icon:"🎯"}
 };
 
-const GAMES = [
+const LOCAL_GAMES = [
   {id:"party-toons",title:"Party Toons",category:"Casual",provider:"minijuegos",type:"external",url:"https://ext.minijuegosgratis.com/party-toons/index.html",description:"Minijuego multijugador de fiesta.",badge:"DESTACADO",background:"linear-gradient(135deg,#ffb64d,#ff6c9a)",cover:C+"party-toons.png"},
   {id:"baldis-basics",title:"Baldi's Basics",category:"Terror",provider:"minijuegos",type:"external",url:"https://www.minijuegos.com/embed/baldis-basics-in-education-and-learning",description:"Una aventura escolar de terror y acertijos.",background:"linear-gradient(135deg,#6adf55,#ffcc8a)",cover:C+"baldis-basics.png"},
   {id:"granny",title:"Granny",category:"Terror",provider:"minijuegos",type:"external",url:"https://www.minijuegos.com/embed/granny",fallback:"https://www.minijuegos.com/juego/granny",description:"Escapá de la casa y resolvé sus acertijos.",background:"linear-gradient(135deg,#442b38,#c75b55)",cover:C+"granny.png"},
@@ -45,8 +46,42 @@ const GAMES = [
 ];
 
 // Evita duplicados aunque se agreguen juegos desde varias fuentes.
-const UNIQUE_GAMES = [...new Map(GAMES.map(g => [g.id || g.embedUrl || g.url, g])).values()];
+let UNIQUE_GAMES = [...new Map(LOCAL_GAMES.map(g => [g.id || g.embedUrl || g.url, g])).values()];
+const GAMEARTER_API = "https://www.gamearter.com/api/v1/catalog/games";
+const GAMEARTER_PAGE_SIZE = 200;
+let gamearterTotal = 0, gamearterNextOffset = 0, gamearterLoading = false, gamearterDone = false;
+function normalizeGameArterGame(g){
+  const categoryMap={action:"Acción",adventure:"Aventura",arcade:"Acción",casual:"Casual",horror:"Terror",puzzle:"Otros",racing:"Acción",sports:"Acción",strategy:"Aventura"};
+  const rawCategory=(g.genres||g.categories||[])[0]||"Otros";
+  return {id:"gamearter:"+g.slug,title:g.name||g.slug,category:categoryMap[rawCategory]||"Otros",provider:"gamearter",type:"external",url:"https://www.gamearter.com/game/"+encodeURIComponent(g.slug)+"/",embedUrl:"https://www.gamearter.com/game/"+encodeURIComponent(g.slug)+"/",description:g.description||"Juego HTML5 disponible en GameArter.",background:"linear-gradient(135deg,#28b9a4,#5367df)",cover:g.thumbnail||("https://www.gamearter.com/game/"+encodeURIComponent(g.slug)+"/thumbnails/image460x344.jpg.webp")};
+}
+async function loadGameArterPage(){
+  if(gamearterLoading||gamearterDone)return;
+  gamearterLoading=true;
+  if(catalogStatus)catalogStatus.textContent="Cargando juegos de GameArter…";
+  try{
+    const r=await fetch(`${GAMEARTER_API}?limit=${GAMEARTER_PAGE_SIZE}&offset=${gamearterNextOffset}`);
+    if(!r.ok)throw new Error("GameArter respondió "+r.status);
+    const data=await r.json();
+    gamearterTotal=data.total||0;
+    const incoming=(data.games||[]).map(normalizeGameArterGame);
+    UNIQUE_GAMES=[...new Map([...UNIQUE_GAMES,...incoming].map(g=>[g.id||g.embedUrl||g.url,g])).values()];
+    gamearterNextOffset=data.next_offset??(gamearterNextOffset+incoming.length);
+    gamearterDone=!incoming.length||gamearterNextOffset>=gamearterTotal;
+    render();
+  }catch(error){if(catalogStatus)catalogStatus.textContent="No se pudo cargar GameArter ahora. Probá de nuevo.";console.error(error)}
+  finally{gamearterLoading=false;updateCatalogStatus()}
+}
+function updateCatalogStatus(){
+  if(!catalogStatus||!loadMore)return;
+  const loaded=UNIQUE_GAMES.filter(g=>g.provider==="gamearter").length;
+  catalogStatus.textContent=gamearterTotal?`Mostrando ${loaded} de ${gamearterTotal} juegos de GameArter${gamearterDone?"":" · hay más para cargar"}`:"Catálogo local listo";
+  loadMore.hidden=gamearterDone||!gamearterTotal;
+  loadMore.disabled=gamearterLoading;
+  loadMore.textContent=gamearterLoading?"Cargando…":"Cargar más juegos";
+}
 const $=s=>document.querySelector(s), grid=$("#game-grid"), search=$("#search"), count=$("#game-count"), empty=$("#empty"), favoritesList=$("#favorites-list"), player=$("#player"), frame=$("#game-frame"), playerName=$("#player-name"), openExternal=$("#open-external"), message=$("#frame-message"), scratchStart=$("#scratch-start"), frameWrap=$("#frame-wrap"), playerStatus=$("#player-status"), themeToggle=$("#theme-toggle");
+const loadMore=$("#load-more"), catalogStatus=$("#catalog-status");
 let category="Todos", provider="Todos", favorites=[];
 try{favorites=JSON.parse(localStorage.getItem("lucx-games-favorites")||"[]")}catch{}
 const savedTheme=localStorage.getItem("lucx-games-theme"); if(savedTheme)document.body.dataset.theme=savedTheme;
@@ -55,7 +90,7 @@ updateThemeIcon(); themeToggle.addEventListener("click",()=>{document.body.datas
 function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function providerName(id){return PROVIDERS[id]?.label||id}
 function filteredGames(){const q=search.value.trim().toLocaleLowerCase("es");return UNIQUE_GAMES.filter(g=>(category==="Todos"||g.category===category)&&(provider==="Todos"||g.provider===provider)&&(`${g.title} ${g.category} ${g.type} ${providerName(g.provider)} ${g.description||""}`).toLocaleLowerCase("es").includes(q))}
-function render(){count.textContent=UNIQUE_GAMES.length;const list=filteredGames();empty.hidden=list.length!==0;grid.innerHTML=list.map(g=>`<article class="game-card"><div class="cover" data-play="${safeText(g.id)}" style="background:${g.background||"#7650c9"}"><img src="${safeText(g.cover||"")}" alt="Portada de ${safeText(g.title)}" loading="lazy" onerror="this.hidden=true">${g.badge?`<span class="badge">${safeText(g.badge)}</span>`:""}<span class="provider-badge">${safeText(PROVIDERS[g.provider]?.icon||"🎮")} ${safeText(providerName(g.provider))}</span><button class="fav-btn ${favorites.includes(g.id)?"saved":""}" data-favorite="${safeText(g.id)}" aria-label="Guardar favorito">${favorites.includes(g.id)?"★":"☆"}</button></div><div class="game-info"><h3>${safeText(g.title)}</h3><div class="meta"><span>${safeText(g.category)}</span><span>${g.type==="scratch"?"Scratch · HTML5":"Online · HTML5"}</span></div><p class="game-description">${safeText(g.description||"")}</p><button class="play" data-play="${safeText(g.id)}">▶ JUGAR</button></div></article>`).join("");renderFavorites()}
+function render(){count.textContent=gamearterTotal?UNIQUE_GAMES.length+Math.max(0,gamearterTotal-UNIQUE_GAMES.filter(g=>g.provider==="gamearter").length):UNIQUE_GAMES.length;const list=filteredGames();empty.hidden=list.length!==0;grid.innerHTML=list.map(g=>`<article class="game-card"><div class="cover" data-play="${safeText(g.id)}" style="background:${g.background||"#7650c9"}"><img src="${safeText(g.cover||"")}" alt="Portada de ${safeText(g.title)}" loading="lazy" onerror="this.hidden=true">${g.badge?`<span class="badge">${safeText(g.badge)}</span>`:""}<span class="provider-badge">${safeText(PROVIDERS[g.provider]?.icon||"🎮")} ${safeText(providerName(g.provider))}</span><button class="fav-btn ${favorites.includes(g.id)?"saved":""}" data-favorite="${safeText(g.id)}" aria-label="Guardar favorito">${favorites.includes(g.id)?"★":"☆"}</button></div><div class="game-info"><h3>${safeText(g.title)}</h3><div class="meta"><span>${safeText(g.category)}</span><span>${g.type==="scratch"?"Scratch · HTML5":"Online · HTML5"}</span></div><p class="game-description">${safeText(g.description||"")}</p><button class="play" data-play="${safeText(g.id)}">▶ JUGAR</button></div></article>`).join("");renderFavorites();updateCatalogStatus()}
 function renderFavorites(){const saved=UNIQUE_GAMES.filter(g=>favorites.includes(g.id));favoritesList.innerHTML=saved.length?saved.map(g=>`<div class="favorite-mini" data-play="${safeText(g.id)}"><img class="mini-art" src="${safeText(g.cover||"")}" alt=""><b>${safeText(g.title)}</b></div>`).join(""):"<span class=\"muted\">Todavía no guardaste favoritos. Tocá ☆ en cualquier juego.</span>"}
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem("lucx-games-favorites",JSON.stringify(favorites))}catch{}render()}
 function fullscreenGame(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});return}const target=frame.requestFullscreen?frame:player;target.requestFullscreen?.().catch(()=>frameWrap.requestFullscreen?.().catch(()=>{}))}
@@ -66,4 +101,7 @@ grid.addEventListener("click",e=>{const f=e.target.closest("[data-favorite]");if
 scratchStart.addEventListener("click",()=>{const g=UNIQUE_GAMES.find(x=>x.type==="scratch");if(g){frame.src=g.embedUrl+"&t="+Date.now();message.hidden=true;scratchStart.hidden=true;frame.focus()}});search.addEventListener("input",render);
 $("#categories").addEventListener("click",e=>{const c=e.target.closest("[data-category]");if(!c)return;category=c.dataset.category;$("#categories").querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===c));render()});
 $("#providers")?.addEventListener("click",e=>{const c=e.target.closest("[data-provider]");if(!c)return;provider=c.dataset.provider;$("#providers").querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===c));render()});
-$("#close").addEventListener("click",closePlayer);$("#fullscreen").addEventListener("click",fullscreenGame);player.addEventListener("click",e=>{if(e.target===player)closePlayer()});frame.addEventListener("load",()=>message.classList.remove("loading"));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!player.hidden&&!document.fullscreenElement)closePlayer();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus()}});document.addEventListener("fullscreenchange",()=>{$("#fullscreen").textContent=document.fullscreenElement?"×":"⛶"});$("#year").textContent=new Date().getFullYear();render();
+$("#close").addEventListener("click",closePlayer);$("#fullscreen").addEventListener("click",fullscreenGame);player.addEventListener("click",e=>{if(e.target===player)closePlayer()});frame.addEventListener("load",()=>message.classList.remove("loading"));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!player.hidden&&!document.fullscreenElement)closePlayer();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus()}});document.addEventListener("fullscreenchange",()=>{$("#fullscreen").textContent=document.fullscreenElement?"×":"⛶"});$("#year").textContent=new Date().getFullYear();
+loadMore?.addEventListener("click",loadGameArterPage);
+render();
+loadGameArterPage();
