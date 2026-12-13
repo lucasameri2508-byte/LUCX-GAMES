@@ -160,36 +160,44 @@ function applySeasonalTheme(){
   const date=month*100+day;
   const inRange=(start,end)=>date>=start&&date<=end;
   const themes=[
-    // Fechas patrias y conmemorativas argentinas: estética celeste y blanca, sin tono festivo inapropiado.
-    {id:"malvinas",start:401,end:403,title:"2 de abril · Día del Veterano y de los Caídos en Malvinas",subtitle:"Memoria, respeto y homenaje",emoji:"🇦🇷",tone:"respect"},
-    {id:"memoria",start:323,end:325,title:"24 de marzo · Día de la Memoria",subtitle:"Memoria, verdad y justicia",emoji:"🇦🇷",tone:"respect"},
-    {id:"trabajo",start:430,end:502,title:"1 de mayo · Día del Trabajador",subtitle:"Homenaje a quienes construyen el país",emoji:"🇦🇷",tone:"patria"},
-    {id:"revolucion",start:523,end:526,title:"25 de mayo · Revolución de Mayo",subtitle:"¡Viva la Patria!",emoji:"🇦🇷",tone:"patria"},
-    {id:"guemes",start:615,end:617,title:"17 de junio · Paso a la Inmortalidad de Güemes",subtitle:"Homenaje a nuestra historia",emoji:"🇦🇷",tone:"patria"},
-    {id:"bandera",start:618,end:621,title:"20 de junio · Día de la Bandera",subtitle:"Celeste y blanco en LUCX GAME'S",emoji:"🇦🇷",tone:"patria"},
-    {id:"independencia",start:707,end:710,title:"9 de julio · Día de la Independencia",subtitle:"¡Feliz Día de la Independencia!",emoji:"🇦🇷",tone:"patria"},
-    {id:"sanmartin",start:815,end:818,title:"17 de agosto · Homenaje a San Martín",subtitle:"Libertad e historia argentina",emoji:"🇦🇷",tone:"patria"},
-    {id:"diversidad",start:1010,end:1013,title:"12 de octubre · Día del Respeto a la Diversidad Cultural",subtitle:"Celebramos la diversidad de culturas",emoji:"🌎",tone:"patria"},
-    {id:"tradicion",start:1108,end:1111,title:"10 de noviembre · Día de la Tradición",subtitle:"Costumbres y cultura argentina",emoji:"🧉",tone:"patria"},
-    {id:"soberania",start:1119,end:1122,title:"20 de noviembre · Día de la Soberanía Nacional",subtitle:"Historia y soberanía argentina",emoji:"🇦🇷",tone:"patria"},
-    {id:"democracia",start:1209,end:1211,title:"10 de diciembre · Día de la Restauración de la Democracia",subtitle:"Democracia siempre",emoji:"🗳️",tone:"respect"},
-    // Fechas especiales de LUCX GAME'S.
-    {id:"mundial",start:1217,end:1219,title:"18 de diciembre · ¡Argentina campeón del mundo!",subtitle:"La tercera estrella ⭐⭐⭐ · Qatar 2022",emoji:"🏆🇦🇷",tone:"mundial"},
-    {id:"navidad",start:1208,end:1231,title:"¡Llegó la temporada navideña!",subtitle:"Decoración especial de Navidad 🎄",emoji:"🎄🎁❄️",tone:"navidad"},
-    {id:"navidad-enero",start:101,end:106,title:"¡Felices fiestas!",subtitle:"Seguimos con la magia de Navidad y Reyes",emoji:"🎁⭐",tone:"navidad"},
-    {id:"halloween",start:1001,end:1031,title:"¡Temporada de Halloween!",subtitle:"Sustos, calabazas y juegos de terror 🎃",emoji:"🎃👻🕸️",tone:"halloween"},
-    {id:"ano-nuevo",start:101,end:103,title:"¡Feliz Año Nuevo!",subtitle:"Un nuevo año para jugar y divertirse",emoji:"🎆✨",tone:"ano-nuevo"}
+    {id:"malvinas",start:401,end:403,title:"2 de abril · Día del Veterano y de los Caídos en Malvinas",subtitle:"Memoria, respeto y homenaje",emoji:"🇦🇷",tone:"respect",decor:["🇦🇷","🕊️","💙","🤍"]},
+    {id:"memoria",start:323,end:325,title:"24 de marzo · Día de la Memoria",subtitle:"Memoria, verdad y justicia",emoji:"🇦🇷",tone:"respect",decor:["🕊️","🤍","💙","🕊️"]},
+    {id:"trabajo",start:430,end:502,title:"1 de mayo · Día del Trabajador",subtitle:"Homenaje a quienes construyen el país",emoji:"🇦🇷",tone:"patria",decor:["⚙️","🛠️","🇦🇷","✨"]},
+    {id:"revolucion",start:523,end:526,title:"25 de mayo · Revolución de Mayo",subtitle:"¡Viva la Patria!",emoji:"🇦🇷",tone:"patria",decor:["☀️","🎀","🇦🇷","☁️"]},
+    {id:"guemes",start:615,end:617,title:"17 de junio · Paso a la Inmortalidad de Güemes",subtitle:"Homenaje a nuestra historia",emoji:"🇦🇷",tone:"patria",decor:["🐎","🇦🇷","☀️","✨"]},
+    {id:"bandera",start:618,end:621,title:"20 de junio · Día de la Bandera",subtitle:"Celeste y blanco en LUCX GAME'S",emoji:"🇦🇷",tone:"patria",decor:["🇦🇷","☀️","💙","🤍"]},
+    {id:"independencia",start:707,end:710,title:"9 de julio · Día de la Independencia",subtitle:"¡Feliz Día de la Independencia!",emoji:"🇦🇷",tone:"patria",decor:["☀️","🎀","🇦🇷","✨"]},
+    {id:"sanmartin",start:815,end:818,title:"17 de agosto · Homenaje a San Martín",subtitle:"Libertad e historia argentina",emoji:"🇦🇷",tone:"patria",decor:["🐎","⛰️","🇦🇷","☀️"]},
+    {id:"diversidad",start:1010,end:1013,title:"12 de octubre · Día del Respeto a la Diversidad Cultural",subtitle:"Celebramos la diversidad de culturas",emoji:"🌎",tone:"patria",decor:["🌎","🌈","🧡","✨"]},
+    {id:"tradicion",start:1108,end:1111,title:"10 de noviembre · Día de la Tradición",subtitle:"Costumbres y cultura argentina",emoji:"🧉",tone:"patria",decor:["🧉","🐎","🥟","🇦🇷"]},
+    {id:"soberania",start:1119,end:1122,title:"20 de noviembre · Día de la Soberanía Nacional",subtitle:"Historia y soberanía argentina",emoji:"🇦🇷",tone:"patria",decor:["🇦🇷","🌊","☀️","✨"]},
+    {id:"democracia",start:1209,end:1211,title:"10 de diciembre · Día de la Restauración de la Democracia",subtitle:"Democracia siempre",emoji:"🗳️",tone:"respect",decor:["🗳️","🕊️","🤍","💙"]},
+    {id:"mundial",start:1217,end:1219,title:"18 de diciembre · ¡Argentina campeón del mundo!",subtitle:"La tercera estrella ⭐⭐⭐ · Qatar 2022",emoji:"🏆🇦🇷",tone:"mundial",decor:["⭐","🏆","🇦🇷","⚽"]},
+    {id:"navidad",start:1208,end:1231,title:"¡Llegó la temporada navideña!",subtitle:"Decoración especial de Navidad 🎄",emoji:"🎄🎁❄️",tone:"navidad",decor:["🎄","🎁","❄️","⭐"]},
+    {id:"navidad-enero",start:101,end:106,title:"¡Felices fiestas!",subtitle:"Seguimos con la magia de Navidad y Reyes",emoji:"🎁⭐",tone:"navidad",decor:["🎁","⭐","✨","❄️"]},
+    {id:"halloween",start:1001,end:1031,title:"¡Temporada de Halloween!",subtitle:"Sustos, calabazas y juegos de terror 🎃",emoji:"🎃👻🕸️",tone:"halloween",decor:["🎃","👻","🦇","🕸️"]},
+    {id:"ano-nuevo",start:101,end:103,title:"¡Feliz Año Nuevo!",subtitle:"Un nuevo año para jugar y divertirse",emoji:"🎆✨",tone:"ano-nuevo",decor:["🎆","🥳","✨","🎉"]}
   ];
-  // Las fechas conmemorativas y el aniversario del Mundial tienen prioridad sobre las temporadas generales.
   const priority=["malvinas","memoria","trabajo","revolucion","guemes","bandera","independencia","sanmartin","diversidad","tradicion","soberania","democracia","mundial","ano-nuevo","navidad-enero","navidad","halloween"];
   const active=priority.map(id=>themes.find(t=>t.id===id)).find(t=>t&&inRange(t.start,t.end));
   const hero=document.querySelector(".hero");
   if(!hero)return;
   document.body.dataset.season=active?active.tone:"normal";
   let banner=document.getElementById("seasonal-banner");
-  if(!banner){banner=document.createElement("div");banner.id="seasonal-banner";banner.className="seasonal-banner";const eyebrow=hero.querySelector(".eyebrow");if(eyebrow)eyebrow.insertAdjacentElement("afterend",banner);}
-  if(active){banner.hidden=false;banner.innerHTML=`<span class="seasonal-emoji" aria-hidden="true">${active.emoji}</span><span><strong>${safeText(active.title)}</strong><small>${safeText(active.subtitle)}</small></span>`;hero.setAttribute("data-season-name",active.id);}
-  else{banner.hidden=true;hero.removeAttribute("data-season-name");}
+  if(!banner){
+    banner=document.createElement("div");banner.id="seasonal-banner";banner.className="seasonal-banner";
+    const eyebrow=hero.querySelector(".eyebrow");if(eyebrow)eyebrow.insertAdjacentElement("afterend",banner);
+  }
+  let scene=document.getElementById("seasonal-scene");
+  if(!scene){scene=document.createElement("div");scene.id="seasonal-scene";scene.className="seasonal-scene";scene.setAttribute("aria-hidden","true");hero.appendChild(scene);}
+  if(active){
+    banner.hidden=false;
+    banner.innerHTML=`<span class="seasonal-emoji" aria-hidden="true">${active.emoji}</span><span><strong>${safeText(active.title)}</strong><small>${safeText(active.subtitle)}</small></span><span class="seasonal-live">EVENTO ACTIVO</span>`;
+    scene.innerHTML=active.decor.map((symbol,i)=>`<span class="season-float season-float-${i+1}">${symbol}</span>`).join("")+`<span class="season-glow"></span>`;
+    hero.setAttribute("data-season-name",active.id);
+  }else{
+    banner.hidden=true;scene.innerHTML="";hero.removeAttribute("data-season-name");
+  }
 }
 applySeasonalTheme();
 // Si la página queda abierta durante la medianoche, actualiza el tema sin recargar.
