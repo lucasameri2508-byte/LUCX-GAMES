@@ -11,68 +11,18 @@ body[data-theme="dark"]{--ink:#f3effc;--muted:#aaa1bd;--page:#15121d;--surface:#
 .poki-error-title{display:inline-block;color:#fff;font-size:32px;font-weight:1000;letter-spacing:-1px;text-shadow:0 3px 0 #4d2a9f}.poki-error-copy{color:#eadfff;font-weight:800}.error-help{display:inline-block;margin-top:9px;color:#d9cbf7;font-size:12px;font-weight:800}
 
 
-/* Temas automáticos según el calendario argentino y las temporadas del año. */
-.seasonal-banner{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid #ffffff55;border-radius:14px;background:#ffffff20;backdrop-filter:blur(6px);box-shadow:0 6px 20px #16052b22;color:#fff}
-.seasonal-banner[hidden]{display:none}
-.seasonal-emoji{font-size:27px;line-height:1}
-.seasonal-banner strong,.seasonal-banner small{display:block}
-.seasonal-banner strong{font-size:12px;font-weight:1000}
-.seasonal-banner small{margin-top:2px;color:#ffffffdf;font-size:10px;font-weight:800}
-body[data-season="navidad"] .hero{background:linear-gradient(112deg,#075b43,#16865c 54%,#c72f45)}
-body[data-season="halloween"] .hero{background:linear-gradient(112deg,#30134f,#7130a8 54%,#ed762b)}
-body[data-season="patria"] .hero,body[data-season="respect"] .hero{background:linear-gradient(112deg,#277cae,#63b8dc 54%,#f4fbff);color:#143d5b}
-body[data-season="patria"] .hero-copy p,body[data-season="respect"] .hero-copy p{color:#174c70}
-body[data-season="patria"] .eyebrow,body[data-season="respect"] .eyebrow{color:#174c70}
-body[data-season="patria"] .seasonal-banner,body[data-season="respect"] .seasonal-banner{border-color:#ffffffa8;background:#ffffff72;color:#174c70}
-body[data-season="patria"] .seasonal-banner small,body[data-season="respect"] .seasonal-banner small{color:#245b7b}
-body[data-season="mundial"] .hero{background:linear-gradient(112deg,#0879b8,#f5f9ff 54%,#6fc5e8);color:#123b5a}
-body[data-season="mundial"] .hero-copy p,body[data-season="mundial"] .eyebrow{color:#174c70}
-body[data-season="mundial"] .seasonal-banner{background:#ffffffa8;border-color:#ffffff;color:#174c70}
-body[data-season="mundial"] .seasonal-banner small{color:#245b7b}
-body[data-season="ano-nuevo"] .hero{background:linear-gradient(112deg,#20245d,#6942bd 54%,#d34e9b)}
-@media(max-width:650px){.seasonal-banner{gap:9px;padding:8px 10px}.seasonal-emoji{font-size:22px}.seasonal-banner strong{font-size:10px}.seasonal-banner small{font-size:9px}}
-
-/* LUCX GAME'S — capas visuales de temporadas y fechas especiales */
-.hero{isolation:isolate}
-.hero-copy{z-index:4}
-.hero-art{z-index:3}
-.seasonal-scene{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.season-float{position:absolute;display:grid;place-items:center;width:66px;height:66px;border:1px solid #ffffff45;border-radius:22px;background:#ffffff20;backdrop-filter:blur(5px);font-size:35px;box-shadow:0 12px 28px #13062625;animation:season-drift 5s ease-in-out infinite}
-.season-float-1{right:37%;top:13%;transform:rotate(-13deg)}
-.season-float-2{right:8%;top:18%;animation-delay:-1.2s;transform:rotate(12deg)}
-.season-float-3{right:34%;bottom:12%;animation-delay:-2.4s;transform:rotate(9deg)}
-.season-float-4{right:7%;bottom:12%;animation-delay:-3.1s;transform:rotate(-10deg)}
-.season-glow{position:absolute;width:390px;height:390px;right:4%;top:50%;transform:translateY(-50%);border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 25px #ffffff0b,0 0 0 55px #ffffff08,0 0 90px #ffffff20}
-.seasonal-banner{position:relative;z-index:5;gap:14px;width:fit-content;max-width:min(100%,650px);padding:12px 16px;border:1px solid #ffffff75;border-radius:16px;background:#ffffff27;backdrop-filter:blur(12px);box-shadow:0 9px 28px #13062626;color:#fff}
-.seasonal-emoji{font-size:32px;filter:drop-shadow(0 3px 5px #0002)}
-.seasonal-banner strong{font-size:13px;letter-spacing:.1px}
-.seasonal-banner small{font-size:11px}
-.seasonal-live{align-self:center;margin-left:8px;padding:5px 8px;border:1px solid currentColor;border-radius:99px;font-size:8px;font-weight:1000;letter-spacing:1px;white-space:nowrap;opacity:.85}
-body[data-season="navidad"] .hero{background:radial-gradient(circle at 80% 20%,#ffffff32,transparent 22%),linear-gradient(115deg,#064b39 0%,#087c56 47%,#c52e49 100%)}
-body[data-season="navidad"] .season-float{border-color:#ffffff70;background:linear-gradient(145deg,#ffffff35,#ffffff12);box-shadow:0 12px 30px #052d2070}
-body[data-season="navidad"] .season-float-1,body[data-season="navidad"] .season-float-3{animation-name:season-snow}
-body[data-season="halloween"] .hero{background:radial-gradient(circle at 80% 35%,#ff9a352e,transparent 24%),linear-gradient(115deg,#1b1034 0%,#552078 48%,#ed7023 100%)}
-body[data-season="halloween"] .season-float{border-color:#ffb66b88;background:#2a123a66;box-shadow:0 12px 30px #16051e77}
-body[data-season="mundial"] .hero{background:radial-gradient(circle at 82% 25%,#ffffffb0,transparent 25%),linear-gradient(115deg,#0877b5 0%,#dff5ff 48%,#64bce4 100%);color:#123b5a}
-body[data-season="mundial"] .seasonal-banner{background:#ffffffb8;border-color:#fff;color:#164b70}
-body[data-season="mundial"] .seasonal-banner small,body[data-season="mundial"] .hero-copy p,body[data-season="mundial"] .eyebrow{color:#164b70}
-body[data-season="mundial"] .season-float{border-color:#ffffffb0;background:#ffffff68;box-shadow:0 12px 30px #17638a25}
-body[data-season="patria"] .hero,body[data-season="respect"] .hero{background:radial-gradient(circle at 80% 24%,#ffffffa8,transparent 24%),linear-gradient(115deg,#176a9e 0%,#75c8e8 53%,#f7fcff 100%);color:#123b5a}
-body[data-season="patria"] .seasonal-banner,body[data-season="respect"] .seasonal-banner{background:#ffffff8c;border-color:#ffffff;color:#174c70}
-body[data-season="patria"] .seasonal-banner small,body[data-season="respect"] .seasonal-banner small,body[data-season="patria"] .hero-copy p,body[data-season="respect"] .hero-copy p,body[data-season="patria"] .eyebrow,body[data-season="respect"] .eyebrow{color:#174c70}
-body[data-season="patria"] .season-float,body[data-season="respect"] .season-float{border-color:#ffffffb8;background:#ffffff5c;box-shadow:0 12px 30px #17638a22}
-body[data-season="ano-nuevo"] .hero{background:radial-gradient(circle at 78% 25%,#ffdb7c35,transparent 24%),linear-gradient(115deg,#171b50 0%,#5e36a8 50%,#d64b91 100%)}
-body[data-season="ano-nuevo"] .season-float{border-color:#ffe39a88;background:#ffffff20;box-shadow:0 0 28px #ffd76b2e}
-body[data-season="navidad"] .hero:after,body[data-season="halloween"] .hero:after,body[data-season="mundial"] .hero:after,body[data-season="patria"] .hero:after,body[data-season="respect"] .hero:after{border-color:#ffffff55;box-shadow:0 0 0 38px #ffffff12,0 0 0 78px #ffffff0a}
-body[data-season="navidad"] .hero-button{color:#07553e}
-body[data-season="halloween"] .hero-button{color:#7a3510}
-body[data-season="mundial"] .hero-button,body[data-season="patria"] .hero-button,body[data-season="respect"] .hero-button{color:#15577e}
-body[data-season="navidad"] .chip.active{background:#08764f;border-color:#08764f;box-shadow:0 5px 14px #08764f40}
-body[data-season="halloween"] .chip.active{background:#e76c20;border-color:#e76c20;box-shadow:0 5px 14px #e76c2040}
-body[data-season="mundial"] .chip.active,body[data-season="patria"] .chip.active,body[data-season="respect"] .chip.active{background:#2188bd;border-color:#2188bd;box-shadow:0 5px 14px #2188bd40}
-body[data-season="ano-nuevo"] .chip.active{background:#7043bd;border-color:#7043bd}
-@keyframes season-drift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -13px;rotate:4deg}}
-@keyframes season-snow{0%,100%{translate:0 -4px}50%{translate:0 13px}}
-@media(max-width:800px){.season-float{width:51px;height:51px;border-radius:17px;font-size:27px}.season-float-1{right:36%;top:8%}.season-float-2{right:5%;top:13%}.season-float-3{right:35%;bottom:8%}.season-float-4{right:5%;bottom:8%}.season-glow{right:-20%;width:300px;height:300px}.seasonal-live{display:none}}
-@media(max-width:650px){.seasonal-banner{max-width:100%;gap:9px;padding:9px 11px}.seasonal-emoji{font-size:25px}.seasonal-banner strong{font-size:10px}.seasonal-banner small{font-size:9px}.season-float{width:40px;height:40px;border-radius:13px;font-size:21px}.season-float-1{right:34%;top:4%}.season-float-2{right:4%;top:9%}.season-float-3{right:34%;bottom:5%}.season-float-4{right:4%;bottom:6%}}
-@media(prefers-reduced-motion:reduce){.season-float{animation:none}}
+/* Tema y decoración estacional automática para Argentina */
+.calendar-theme-banner{display:flex;align-items:center;gap:14px;margin:22px 0 -10px;padding:14px 20px;border:1px solid var(--cal-border,#ded1f4);border-radius:18px;background:var(--cal-bg,#f1eaff);color:var(--cal-ink,#49278c);box-shadow:0 8px 24px #3b226a12;position:relative;overflow:hidden}
+.calendar-theme-banner:after{content:"✦  ✧  ✦";margin-left:auto;font-size:22px;letter-spacing:9px;opacity:.28;white-space:nowrap}
+.calendar-theme-emoji{font-size:30px;line-height:1}.calendar-theme-copy{display:flex;flex-direction:column;gap:2px;min-width:0}.calendar-theme-copy strong{font-size:15px;font-weight:1000}.calendar-theme-copy small{font-size:11px;font-weight:800;opacity:.78}.calendar-theme-date{margin-left:8px;font-size:11px;font-weight:1000;white-space:nowrap;opacity:.7}
+body.date-theme-christmas{--cal-bg:#e9f8ef;--cal-border:#a8d8b8;--cal-ink:#17613a}body.date-theme-christmas .hero{background:linear-gradient(112deg,#12633d,#218653 55%,#d33c4c)}body.date-theme-christmas .hero h1 span{color:#ffe58a}
+body.date-theme-halloween{--cal-bg:#fff0df;--cal-border:#f2c18e;--cal-ink:#8a3d08}body.date-theme-halloween .hero{background:linear-gradient(112deg,#54245f,#9a3c83 55%,#ef7a28)}body.date-theme-halloween .hero h1 span{color:#ffc16c}
+body.date-theme-worldcup,body.date-theme-memory,body.date-theme-malbinas,body.date-theme-workers,body.date-theme-mayrevolution,body.date-theme-guemes,body.date-theme-flagday,body.date-theme-independence,body.date-theme-sanmartin,body.date-theme-diversity,body.date-theme-tradition,body.date-theme-sovereignty{--cal-bg:#e8f5ff;--cal-border:#9ccbe9;--cal-ink:#164b78}
+body.date-theme-worldcup .hero,body.date-theme-memory .hero,body.date-theme-malbinas .hero,body.date-theme-workers .hero,body.date-theme-mayrevolution .hero,body.date-theme-guemes .hero,body.date-theme-flagday .hero,body.date-theme-independence .hero,body.date-theme-sanmartin .hero,body.date-theme-diversity .hero,body.date-theme-tradition .hero,body.date-theme-sovereignty .hero{background:linear-gradient(112deg,#75c9ed,#fff 52%,#75c9ed);color:#17446b}
+body.date-theme-worldcup .hero h1 span,body.date-theme-memory .hero h1 span,body.date-theme-malbinas .hero h1 span,body.date-theme-workers .hero h1 span,body.date-theme-mayrevolution .hero h1 span,body.date-theme-guemes .hero h1 span,body.date-theme-flagday .hero h1 span,body.date-theme-independence .hero h1 span,body.date-theme-sanmartin .hero h1 span,body.date-theme-diversity .hero h1 span,body.date-theme-tradition .hero h1 span,body.date-theme-sovereignty .hero h1 span{color:#2478b8}
+body.date-theme-spring{--cal-bg:#fff0f6;--cal-border:#f2bad4;--cal-ink:#963d70}body.date-theme-spring .hero{background:linear-gradient(112deg,#b94f91,#e77fb0 55%,#8c64d8)}
+body.date-theme-summer{--cal-bg:#fff6df;--cal-border:#f1d28b;--cal-ink:#8a5b12}body.date-theme-summer .hero{background:linear-gradient(112deg,#e18b36,#f3bd55 55%,#4bb7c4)}
+body.date-theme-winter{--cal-bg:#eaf4ff;--cal-border:#b7d3ee;--cal-ink:#315b87}body.date-theme-winter .hero{background:linear-gradient(112deg,#315b91,#6598c7 55%,#a9d4ed)}
+body.date-theme-autumn{--cal-bg:#fff0df;--cal-border:#e9c29b;--cal-ink:#80502b}body.date-theme-autumn .hero{background:linear-gradient(112deg,#86502f,#c17b43 55%,#d9a35c)}
+body.date-theme-newyear{--cal-bg:#f0eaff;--cal-border:#c9b6f3;--cal-ink:#58359a}body.date-theme-newyear .hero{background:linear-gradient(112deg,#22265f,#5740a5 55%,#d34f9b)}
+@media(max-width:650px){.calendar-theme-banner{margin:14px 0 0;padding:12px 13px;gap:9px}.calendar-theme-emoji{font-size:24px}.calendar-theme-copy strong{font-size:12px}.calendar-theme-copy small{font-size:10px}.calendar-theme-date{font-size:9px}.calendar-theme-banner:after{display:none}}
